@@ -11,48 +11,54 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root[data-theme="dark"] {
-      --bg-base: #05070b;
-      --bg-grid: rgba(16, 185, 129, 0.045);
-      --glow-primary: rgba(16, 185, 129, 0.14);
-      --glow-secondary: rgba(6, 182, 212, 0.12);
-      --panel-bg: rgba(9, 13, 20, 0.88);
-      --panel-border: rgba(16, 185, 129, 0.24);
-      --sub-bg: rgba(13, 19, 30, 0.82);
-      --sub-border: rgba(148, 163, 184, 0.14);
-      --text-main: #e6edf3;
-      --text-muted: #7d8b9e;
-      --accent: #10b981;
-      --accent-soft: rgba(16, 185, 129, 0.14);
+      --bg-base: #070610;
+      --bg-grid: rgba(168, 85, 247, 0.06);
+      --glow-primary: rgba(168, 85, 247, 0.18);
+      --glow-secondary: rgba(34, 211, 238, 0.14);
+      --panel-bg: rgba(13, 12, 26, 0.9);
+      --panel-border: rgba(168, 85, 247, 0.34);
+      --sub-bg: rgba(20, 18, 38, 0.86);
+      --sub-border: rgba(168, 85, 247, 0.18);
+      --text-main: #f3f0ff;
+      --text-muted: #9892b8;
+      --accent: #a855f7;
+      --accent-soft: rgba(168, 85, 247, 0.16);
       --accent-cyan: #22d3ee;
-      --meter-track: rgba(255, 255, 255, 0.06);
-      --btn-grad: linear-gradient(135deg, #059669 0%, #10b981 55%, #06b6d4 100%);
-      --btn-shadow: 0 12px 30px -8px rgba(16, 185, 129, 0.45);
+      --accent-cyan-soft: rgba(34, 211, 238, 0.15);
+      --accent-amber: #f59e0b;
+      --accent-code: #38bdf8;
+      --meter-track: rgba(255, 255, 255, 0.07);
+      --btn-grad: linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #06b6d4 100%);
+      --btn-shadow: 0 12px 32px -8px rgba(168, 85, 247, 0.55);
     }
 
     :root[data-theme="light"] {
-      --bg-base: #eef3f7;
-      --bg-grid: rgba(15, 23, 42, 0.045);
-      --glow-primary: rgba(5, 150, 105, 0.12);
-      --glow-secondary: rgba(2, 132, 199, 0.1);
-      --panel-bg: rgba(255, 255, 255, 0.88);
-      --panel-border: rgba(15, 23, 42, 0.14);
-      --sub-bg: rgba(241, 245, 249, 0.9);
-      --sub-border: rgba(15, 23, 42, 0.1);
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --accent: #059669;
-      --accent-soft: rgba(5, 150, 105, 0.12);
-      --accent-cyan: #0284c7;
-      --meter-track: rgba(15, 23, 42, 0.08);
-      --btn-grad: linear-gradient(135deg, #047857 0%, #059669 55%, #0284c7 100%);
-      --btn-shadow: 0 12px 26px -8px rgba(5, 150, 105, 0.35);
+      --bg-base: #f4f1fc;
+      --bg-grid: rgba(109, 40, 217, 0.06);
+      --glow-primary: rgba(124, 58, 237, 0.14);
+      --glow-secondary: rgba(8, 145, 178, 0.12);
+      --panel-bg: rgba(255, 255, 255, 0.9);
+      --panel-border: rgba(124, 58, 237, 0.24);
+      --sub-bg: rgba(246, 243, 255, 0.92);
+      --sub-border: rgba(124, 58, 237, 0.15);
+      --text-main: #18122b;
+      --text-muted: #554d73;
+      --accent: #7c3aed;
+      --accent-soft: rgba(124, 58, 237, 0.12);
+      --accent-cyan: #0891b2;
+      --accent-cyan-soft: rgba(8, 145, 178, 0.12);
+      --accent-amber: #d97706;
+      --accent-code: #6d28d9;
+      --meter-track: rgba(109, 40, 217, 0.1);
+      --btn-grad: linear-gradient(135deg, #6d28d9 0%, #9333ea 52%, #0891b2 100%);
+      --btn-shadow: 0 12px 28px -8px rgba(124, 58, 237, 0.38);
     }
 
     body {
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 15% 10%, var(--glow-primary), transparent 42%),
-        radial-gradient(circle at 85% 90%, var(--glow-secondary), transparent 45%),
+        radial-gradient(circle at 15% 12%, var(--glow-primary), transparent 44%),
+        radial-gradient(circle at 85% 88%, var(--glow-secondary), transparent 46%),
         linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
         linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
@@ -70,7 +76,7 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--panel-border);
-      box-shadow: 0 28px 65px -18px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 28px 65px -18px rgba(0, 0, 0, 0.72), 0 0 40px -20px var(--accent);
     }
 
     .cyber-sub {
@@ -100,20 +106,30 @@
 
     .scanline-bar {
       height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-cyan), transparent);
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-cyan), var(--accent-amber), transparent);
+    }
+
+    .brand-gradient {
+      background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
   </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4 selection:bg-emerald-500/30">
+<body class="min-h-screen flex items-center justify-center p-4 selection:bg-purple-500/30">
 
   <main class="w-full max-w-md cyber-panel rounded-2xl p-6 sm:p-7 relative overflow-hidden">
-    <div class="scanline-bar absolute inset-x-0 top-0 opacity-85"></div>
+    <div class="scanline-bar absolute inset-x-0 top-0 opacity-95"></div>
 
     <!-- Top Bar: Status Pill + Theme Toggle -->
     <div class="flex items-center justify-between gap-2 mb-5">
-      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-[11px] font-mono-tech uppercase tracking-wider cyber-sub">
-        <span id="telemetryDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span id="telemetryMode" style="color: var(--text-muted);">LIVE TELEMETRY</span>
+      <div
+        class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-[11px] font-mono-tech uppercase tracking-wider cyber-sub"
+        style="border-color: rgba(34, 211, 238, 0.3);"
+      >
+        <span id="telemetryDot" class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent-cyan);"></span>
+        <span id="telemetryMode" style="color: var(--accent-cyan);">LIVE TELEMETRY</span>
       </div>
 
       <button
@@ -124,7 +140,7 @@
         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono-tech cyber-sub cursor-pointer"
         style="color: var(--text-main);"
       >
-        <i id="themeIcon" class="fa-solid fa-sun text-amber-400 text-xs"></i>
+        <i id="themeIcon" class="fa-solid fa-sun text-xs" style="color: var(--accent-amber);"></i>
         <span id="themeLabel">LIGHT</span>
       </button>
     </div>
@@ -133,18 +149,18 @@
     <div class="flex flex-col items-center text-center mb-6">
       <div
         class="w-16 h-16 rounded-2xl flex items-center justify-center mb-3.5"
-        style="background: var(--accent-soft); border: 1px solid var(--panel-border);"
+        style="background: linear-gradient(135deg, var(--accent-soft), var(--accent-cyan-soft)); border: 1px solid var(--panel-border); box-shadow: 0 0 28px -6px var(--accent);"
       >
         <i class="fa-solid fa-user-secret text-2xl" style="color: var(--accent);"></i>
       </div>
       <div class="text-[11px] font-mono-tech uppercase tracking-[0.22em]" style="color: var(--accent-cyan);">
         ROOT // PAIRING GATEWAY
       </div>
-      <h1 class="text-2xl sm:text-3xl font-bold tracking-wider mt-0.5">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-wider mt-0.5 brand-gradient">
         GHOST XMD
       </h1>
       <p class="text-xs font-mono-tech mt-1" style="color: var(--text-muted);">
-        $ ghost-cli --pair --mode=instant
+        <span style="color: var(--accent-amber);">$</span> ghost-cli --pair --mode=instant
       </p>
     </div>
 
@@ -153,19 +169,19 @@
       <div class="flex items-center justify-between gap-3">
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span id="serverTitle" class="font-semibold text-sm font-mono-tech truncate">SERVER_01</span>
+            <span id="serverTitle" class="font-semibold text-sm font-mono-tech truncate" style="color: var(--text-main);">SERVER_01</span>
             <span
               id="serverBadge"
               class="text-[10px] font-mono-tech px-2 py-0.5 rounded font-semibold uppercase"
-              style="background: var(--accent-soft); color: var(--accent);"
+              style="background: var(--accent-cyan-soft); color: var(--accent-cyan); border: 1px solid rgba(34, 211, 238, 0.25);"
             >
               ONLINE
             </span>
           </div>
           <div class="flex items-center flex-wrap gap-3 text-xs font-mono-tech mt-1.5" style="color: var(--text-muted);">
-            <span>ACTIVE: <strong id="activeCount" style="color: var(--text-main);">31</strong></span>
+            <span>ACTIVE: <strong id="activeCount" style="color: var(--accent);">31</strong></span>
             <span>NODES: <strong id="limitCount" style="color: var(--text-main);">31/50</strong></span>
-            <span>PING: <strong id="pingValue" style="color: var(--accent-cyan);">--ms</strong></span>
+            <span>PING: <strong id="pingValue" style="color: var(--accent-amber);">--ms</strong></span>
           </div>
         </div>
 
@@ -175,7 +191,7 @@
             onchange="onServerChange()"
             aria-label="Select Server"
             class="rounded-lg px-2.5 py-2 text-xs font-mono-tech font-medium focus:outline-none cursor-pointer"
-            style="background: var(--bg-base); color: var(--text-main); border: 1px solid var(--sub-border);"
+            style="background: var(--bg-base); color: var(--text-main); border: 1px solid var(--panel-border);"
           >
             <option value="server1" data-code-name="SERVER_01" data-active="31" data-limit="31/50" data-percent="62">Server 1</option>
             <option value="server2" data-code-name="SERVER_02" data-active="18" data-limit="18/50" data-percent="36">Server 2</option>
@@ -188,7 +204,7 @@
             title="Refresh Server Status"
             aria-label="Refresh Server Status"
             class="w-9 h-9 rounded-lg flex items-center justify-center cursor-pointer"
-            style="background: var(--bg-base); color: var(--accent); border: 1px solid var(--sub-border);"
+            style="background: var(--accent-soft); color: var(--accent); border: 1px solid var(--panel-border);"
           >
             <i id="refreshIcon" class="fa-solid fa-rotate text-xs"></i>
           </button>
@@ -199,13 +215,13 @@
       <div class="mt-3.5 pt-3" style="border-top: 1px solid var(--sub-border);">
         <div class="flex justify-between text-[11px] font-mono-tech mb-1.5" style="color: var(--text-muted);">
           <span>CAPACITY_LOAD</span>
-          <span id="loadPercent" style="color: var(--accent);">62%</span>
+          <span id="loadPercent" style="color: var(--accent-cyan);">62%</span>
         </div>
         <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--meter-track);">
           <div
             id="loadBar"
             class="h-full rounded-full transition-all duration-300"
-            style="width: 62%; background: linear-gradient(90deg, var(--accent), var(--accent-cyan));"
+            style="width: 62%; background: linear-gradient(90deg, var(--accent), var(--accent-cyan), var(--accent-amber));"
           ></div>
         </div>
       </div>
@@ -215,19 +231,19 @@
     <section class="cyber-sub rounded-xl p-3.5 mb-5 flex items-start gap-3">
       <div
         class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 text-xs font-mono-tech"
-        style="background: var(--accent-soft); color: var(--accent);"
+        style="background: var(--accent-cyan-soft); color: var(--accent-cyan); border: 1px solid rgba(34, 211, 238, 0.25);"
       >
         <i class="fa-solid fa-terminal"></i>
       </div>
       <div class="text-xs leading-relaxed" style="color: var(--text-muted);">
-        <span class="font-semibold" style="color: var(--text-main);">Protocol:</span>
+        <span class="font-semibold" style="color: var(--accent);">Protocol:</span>
         Select target node, enter full WhatsApp number with country code, and pull your link code directly.
       </div>
     </section>
 
     <!-- Target Number Input -->
     <div class="mb-2">
-      <label for="phoneInput" class="block text-xs font-mono-tech uppercase tracking-wider mb-2" style="color: var(--text-muted);">
+      <label for="phoneInput" class="block text-xs font-mono-tech uppercase tracking-wider mb-2" style="color: var(--accent-cyan);">
         Target WhatsApp Number
       </label>
       <div class="relative">
@@ -244,7 +260,7 @@
         />
       </div>
       <p class="text-[11px] font-mono-tech mt-2 flex items-center gap-1.5" style="color: var(--text-muted);">
-        <i class="fa-solid fa-shield-halved text-xs" style="color: var(--accent-cyan);"></i>
+        <i class="fa-solid fa-shield-halved text-xs" style="color: var(--accent-amber);"></i>
         Include country prefix (e.g. 91 for India)
       </p>
       <p id="inputError" class="hidden text-xs font-mono-tech text-rose-400 mt-1.5 flex items-center gap-1.5">
@@ -265,12 +281,16 @@
     </button>
 
     <!-- Output Terminal Box -->
-    <div id="resultBox" class="hidden mt-5 cyber-sub rounded-xl p-5 text-center" style="border-color: var(--accent);">
-      <p id="statusText" class="text-xs font-mono-tech mb-2" style="color: var(--text-muted);">AWAITING_TOKEN</p>
+    <div
+      id="resultBox"
+      class="hidden mt-5 cyber-sub rounded-xl p-5 text-center"
+      style="border-color: var(--accent-cyan); box-shadow: 0 0 28px -12px var(--accent-cyan);"
+    >
+      <p id="statusText" class="text-xs font-mono-tech mb-2" style="color: var(--accent-amber);">AWAITING_TOKEN</p>
       <div
         id="pairingCode"
         class="text-2xl sm:text-3xl font-mono-tech font-bold tracking-[0.22em] py-2 select-all"
-        style="color: var(--accent);"
+        style="color: var(--accent-code);"
       >
         ---- ----
       </div>
@@ -281,7 +301,7 @@
         class="mt-3 inline-flex items-center gap-1.5 text-xs font-mono-tech px-4 py-2 rounded-lg cursor-pointer"
         style="background: var(--accent-soft); color: var(--text-main); border: 1px solid var(--panel-border);"
       >
-        <i class="fa-regular fa-copy"></i>
+        <i class="fa-regular fa-copy" style="color: var(--accent-cyan);"></i>
         <span>COPY_CODE</span>
       </button>
     </div>
@@ -289,7 +309,7 @@
     <!-- Footer Attribution -->
     <footer class="mt-6 pt-4 text-center" style="border-top: 1px solid var(--sub-border);">
       <p class="text-[11px] font-mono-tech uppercase tracking-widest" style="color: var(--text-muted);">
-        POWERED BY <span class="font-bold tracking-wider" style="color: var(--accent);">DEVA NAYAK</span>
+        POWERED BY <span class="font-bold tracking-wider brand-gradient">DEVA NAYAK</span>
       </p>
     </footer>
   </main>
@@ -312,10 +332,12 @@
       const icon = document.getElementById("themeIcon");
       const label = document.getElementById("themeLabel");
       if (theme === "light") {
-        icon.className = "fa-solid fa-moon text-indigo-500 text-xs";
+        icon.className = "fa-solid fa-moon text-xs";
+        icon.style.color = "var(--accent)";
         label.innerText = "DARK";
       } else {
-        icon.className = "fa-solid fa-sun text-amber-400 text-xs";
+        icon.className = "fa-solid fa-sun text-xs";
+        icon.style.color = "var(--accent-amber)";
         label.innerText = "LIGHT";
       }
     }
@@ -345,14 +367,18 @@
       const dot = document.getElementById("telemetryDot");
       if (online) {
         badge.innerText = "ONLINE";
-        badge.style.color = "var(--accent)";
-        badge.style.background = "var(--accent-soft)";
-        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+        badge.style.color = "var(--accent-cyan)";
+        badge.style.background = "var(--accent-cyan-soft)";
+        badge.style.borderColor = "rgba(34, 211, 238, 0.25)";
+        dot.style.background = "var(--accent-cyan)";
+        dot.className = "w-2 h-2 rounded-full animate-pulse";
       } else {
         badge.innerText = "OFFLINE";
         badge.style.color = "#f87171";
         badge.style.background = "rgba(248, 113, 113, 0.15)";
-        dot.className = "w-2 h-2 rounded-full bg-rose-400";
+        badge.style.borderColor = "rgba(248, 113, 113, 0.3)";
+        dot.style.background = "#f87171";
+        dot.className = "w-2 h-2 rounded-full";
       }
     }
 
@@ -473,9 +499,9 @@
 
       navigator.clipboard.writeText(code);
       const copyBtn = document.getElementById("copyBtn");
-      copyBtn.innerHTML = '<i class="fa-solid fa-check"></i><span>COPIED</span>';
+      copyBtn.innerHTML = `<i class="fa-solid fa-check" style="color: var(--accent-cyan);"></i><span>COPIED</span>`;
       setTimeout(() => {
-        copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i><span>COPY_CODE</span>';
+        copyBtn.innerHTML = `<i class="fa-regular fa-copy" style="color: var(--accent-cyan);"></i><span>COPY_CODE</span>`;
       }, 2000);
     }
 
