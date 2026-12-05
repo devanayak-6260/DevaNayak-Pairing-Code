@@ -33,32 +33,32 @@
     }
 
     :root[data-theme="light"] {
-      --bg-base: #f4f1fc;
-      --bg-grid: rgba(109, 40, 217, 0.06);
-      --glow-primary: rgba(124, 58, 237, 0.14);
-      --glow-secondary: rgba(8, 145, 178, 0.12);
-      --panel-bg: rgba(255, 255, 255, 0.9);
-      --panel-border: rgba(124, 58, 237, 0.24);
-      --sub-bg: rgba(246, 243, 255, 0.92);
-      --sub-border: rgba(124, 58, 237, 0.15);
-      --text-main: #18122b;
-      --text-muted: #554d73;
+      --bg-base: #f7f5ff;
+      --bg-grid: rgba(124, 58, 237, 0.055);
+      --glow-primary: rgba(168, 85, 247, 0.16);
+      --glow-secondary: rgba(20, 184, 166, 0.15);
+      --panel-bg: rgba(255, 255, 255, 0.92);
+      --panel-border: rgba(139, 92, 246, 0.25);
+      --sub-bg: linear-gradient(135deg, rgba(245, 241, 255, 0.92), rgba(236, 253, 250, 0.85));
+      --sub-border: rgba(139, 92, 246, 0.16);
+      --text-main: #18132c;
+      --text-muted: #5c547a;
       --accent: #7c3aed;
-      --accent-soft: rgba(124, 58, 237, 0.12);
-      --accent-cyan: #0891b2;
-      --accent-cyan-soft: rgba(8, 145, 178, 0.12);
-      --accent-amber: #d97706;
-      --accent-code: #6d28d9;
-      --meter-track: rgba(109, 40, 217, 0.1);
-      --btn-grad: linear-gradient(135deg, #6d28d9 0%, #9333ea 52%, #0891b2 100%);
-      --btn-shadow: 0 12px 28px -8px rgba(124, 58, 237, 0.38);
+      --accent-soft: rgba(139, 92, 246, 0.13);
+      --accent-cyan: #0d9488;
+      --accent-cyan-soft: rgba(20, 184, 166, 0.14);
+      --accent-amber: #ea580c;
+      --accent-code: #0f766e;
+      --meter-track: rgba(124, 58, 237, 0.1);
+      --btn-grad: linear-gradient(135deg, #7c3aed 0%, #9333ea 48%, #0d9488 100%);
+      --btn-shadow: 0 12px 28px -8px rgba(124, 58, 237, 0.36);
     }
 
     body {
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 15% 12%, var(--glow-primary), transparent 44%),
-        radial-gradient(circle at 85% 88%, var(--glow-secondary), transparent 46%),
+        radial-gradient(circle at 12% 10%, var(--glow-primary), transparent 44%),
+        radial-gradient(circle at 88% 90%, var(--glow-secondary), transparent 46%),
         linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
         linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
@@ -76,7 +76,7 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--panel-border);
-      box-shadow: 0 28px 65px -18px rgba(0, 0, 0, 0.72), 0 0 40px -20px var(--accent);
+      box-shadow: 0 28px 65px -18px rgba(0, 0, 0, 0.35), 0 0 40px -20px var(--accent);
     }
 
     .cyber-sub {
@@ -126,7 +126,7 @@
     <div class="flex items-center justify-between gap-2 mb-5">
       <div
         class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-[11px] font-mono-tech uppercase tracking-wider cyber-sub"
-        style="border-color: rgba(34, 211, 238, 0.3);"
+        style="border-color: var(--accent-cyan);"
       >
         <span id="telemetryDot" class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent-cyan);"></span>
         <span id="telemetryMode" style="color: var(--accent-cyan);">LIVE TELEMETRY</span>
@@ -173,7 +173,7 @@
             <span
               id="serverBadge"
               class="text-[10px] font-mono-tech px-2 py-0.5 rounded font-semibold uppercase"
-              style="background: var(--accent-cyan-soft); color: var(--accent-cyan); border: 1px solid rgba(34, 211, 238, 0.25);"
+              style="background: var(--accent-cyan-soft); color: var(--accent-cyan); border: 1px solid var(--accent-cyan);"
             >
               ONLINE
             </span>
@@ -231,7 +231,7 @@
     <section class="cyber-sub rounded-xl p-3.5 mb-5 flex items-start gap-3">
       <div
         class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 text-xs font-mono-tech"
-        style="background: var(--accent-cyan-soft); color: var(--accent-cyan); border: 1px solid rgba(34, 211, 238, 0.25);"
+        style="background: var(--accent-cyan-soft); color: var(--accent-cyan); border: 1px solid var(--accent-cyan);"
       >
         <i class="fa-solid fa-terminal"></i>
       </div>
@@ -263,7 +263,7 @@
         <i class="fa-solid fa-shield-halved text-xs" style="color: var(--accent-amber);"></i>
         Include country prefix (e.g. 91 for India)
       </p>
-      <p id="inputError" class="hidden text-xs font-mono-tech text-rose-400 mt-1.5 flex items-center gap-1.5">
+      <p id="inputError" class="hidden text-xs font-mono-tech text-rose-500 mt-1.5 flex items-center gap-1.5">
         <i class="fa-solid fa-triangle-exclamation"></i>
         <span>Invalid target number. Minimum 10 digits required.</span>
       </p>
@@ -369,15 +369,15 @@
         badge.innerText = "ONLINE";
         badge.style.color = "var(--accent-cyan)";
         badge.style.background = "var(--accent-cyan-soft)";
-        badge.style.borderColor = "rgba(34, 211, 238, 0.25)";
+        badge.style.borderColor = "var(--accent-cyan)";
         dot.style.background = "var(--accent-cyan)";
         dot.className = "w-2 h-2 rounded-full animate-pulse";
       } else {
         badge.innerText = "OFFLINE";
-        badge.style.color = "#f87171";
-        badge.style.background = "rgba(248, 113, 113, 0.15)";
-        badge.style.borderColor = "rgba(248, 113, 113, 0.3)";
-        dot.style.background = "#f87171";
+        badge.style.color = "#f43f5e";
+        badge.style.background = "rgba(244, 63, 94, 0.14)";
+        badge.style.borderColor = "#f43f5e";
+        dot.style.background = "#f43f5e";
         dot.className = "w-2 h-2 rounded-full";
       }
     }
