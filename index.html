@@ -1,239 +1,417 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GHOST XMD | Pairing Code — Powered by DEVA NAYAK</title>
+  <title>GHOST XMD // PAIRING CONSOLE — DEVA NAYAK</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-dark: #090a12;
-      --card-surface: rgba(18, 20, 36, 0.82);
-      --inner-surface: rgba(27, 30, 52, 0.72);
-      --border-subtle: rgba(129, 140, 248, 0.18);
+    :root[data-theme="dark"] {
+      --bg-base: #05070b;
+      --bg-grid: rgba(16, 185, 129, 0.045);
+      --glow-primary: rgba(16, 185, 129, 0.14);
+      --glow-secondary: rgba(6, 182, 212, 0.12);
+      --panel-bg: rgba(9, 13, 20, 0.88);
+      --panel-border: rgba(16, 185, 129, 0.24);
+      --sub-bg: rgba(13, 19, 30, 0.82);
+      --sub-border: rgba(148, 163, 184, 0.14);
+      --text-main: #e6edf3;
+      --text-muted: #7d8b9e;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-cyan: #22d3ee;
+      --meter-track: rgba(255, 255, 255, 0.06);
+      --btn-grad: linear-gradient(135deg, #059669 0%, #10b981 55%, #06b6d4 100%);
+      --btn-shadow: 0 12px 30px -8px rgba(16, 185, 129, 0.45);
+    }
+
+    :root[data-theme="light"] {
+      --bg-base: #eef3f7;
+      --bg-grid: rgba(15, 23, 42, 0.045);
+      --glow-primary: rgba(5, 150, 105, 0.12);
+      --glow-secondary: rgba(2, 132, 199, 0.1);
+      --panel-bg: rgba(255, 255, 255, 0.88);
+      --panel-border: rgba(15, 23, 42, 0.14);
+      --sub-bg: rgba(241, 245, 249, 0.9);
+      --sub-border: rgba(15, 23, 42, 0.1);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.12);
+      --accent-cyan: #0284c7;
+      --meter-track: rgba(15, 23, 42, 0.08);
+      --btn-grad: linear-gradient(135deg, #047857 0%, #059669 55%, #0284c7 100%);
+      --btn-shadow: 0 12px 26px -8px rgba(5, 150, 105, 0.35);
     }
 
     body {
-      background-color: var(--bg-dark);
+      background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 20% 15%, rgba(99, 102, 241, 0.18), transparent 45%),
-        radial-gradient(circle at 80% 85%, rgba(168, 85, 247, 0.16), transparent 45%);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        radial-gradient(circle at 15% 10%, var(--glow-primary), transparent 42%),
+        radial-gradient(circle at 85% 90%, var(--glow-secondary), transparent 45%),
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      color: var(--text-main);
+      font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .glass-card {
-      background: var(--card-surface);
+    .font-mono-tech {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .cyber-panel {
+      background: var(--panel-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      border: 1px solid var(--panel-border);
+      box-shadow: 0 28px 65px -18px rgba(0, 0, 0, 0.65);
     }
 
-    .glass-inner {
-      background: var(--inner-surface);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+    .cyber-sub {
+      background: var(--sub-bg);
+      border: 1px solid var(--sub-border);
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .glass-inner:hover {
-      border-color: rgba(129, 140, 248, 0.28);
+    .cyber-sub:hover {
+      border-color: var(--accent);
     }
 
-    .premium-btn {
-      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #c026d3 100%);
-      background-size: 200% 200%;
-      transition: transform 0.15s ease, box-shadow 0.25s ease, background-position 0.4s ease, opacity 0.2s ease;
+    .cyber-btn {
+      background: var(--btn-grad);
+      background-size: 180% 180%;
+      box-shadow: var(--btn-shadow);
+      transition: transform 0.15s ease, background-position 0.35s ease, opacity 0.2s ease;
     }
 
-    .premium-btn:hover:not(:disabled) {
+    .cyber-btn:hover:not(:disabled) {
       background-position: 100% 50%;
-      box-shadow: 0 12px 28px -6px rgba(139, 92, 246, 0.55);
     }
 
-    .premium-btn:active:not(:disabled) {
+    .cyber-btn:active:not(:disabled) {
       transform: scale(0.985);
     }
 
-    .ghost-emblem {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(168, 85, 247, 0.25));
-      border: 1px solid rgba(165, 180, 252, 0.3);
-      box-shadow: 0 0 35px rgba(129, 140, 248, 0.25);
-    }
-
-    .code-display {
-      text-shadow: 0 0 24px rgba(52, 211, 153, 0.35);
+    .scanline-bar {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-cyan), transparent);
     }
   </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4 text-white selection:bg-indigo-500/40 selection:text-white">
+<body class="min-h-screen flex items-center justify-center p-4 selection:bg-emerald-500/30">
 
-  <main class="w-full max-w-md glass-card rounded-3xl p-6 sm:p-7 relative overflow-hidden">
-    <!-- Top Accent Line -->
-    <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-indigo-400 to-fuchsia-500 opacity-75"></div>
+  <main class="w-full max-w-md cyber-panel rounded-2xl p-6 sm:p-7 relative overflow-hidden">
+    <div class="scanline-bar absolute inset-x-0 top-0 opacity-85"></div>
 
-    <!-- Top Badge -->
-    <div class="flex justify-center mb-3">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-indigo-500/15 text-indigo-300 border border-indigo-400/20">
-        <i class="fa-solid fa-crown text-amber-400 text-[10px]"></i>
-        Ghost Edition
-      </span>
-    </div>
-
-    <!-- Brand Emblem -->
-    <div class="flex justify-center mb-4">
-      <div class="w-16 h-16 rounded-2xl ghost-emblem flex items-center justify-center">
-        <i class="fa-solid fa-ghost text-2xl text-indigo-300"></i>
+    <!-- Top Bar: Status Pill + Theme Toggle -->
+    <div class="flex items-center justify-between gap-2 mb-5">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-[11px] font-mono-tech uppercase tracking-wider cyber-sub">
+        <span id="telemetryDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="telemetryMode" style="color: var(--text-muted);">LIVE TELEMETRY</span>
       </div>
+
+      <button
+        id="themeToggle"
+        type="button"
+        onclick="toggleTheme()"
+        aria-label="Toggle Theme"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono-tech cyber-sub cursor-pointer"
+        style="color: var(--text-main);"
+      >
+        <i id="themeIcon" class="fa-solid fa-sun text-amber-400 text-xs"></i>
+        <span id="themeLabel">LIGHT</span>
+      </button>
     </div>
 
-    <!-- Title & Subtitle -->
-    <h1 class="text-center text-2xl sm:text-3xl font-extrabold tracking-wider bg-gradient-to-r from-indigo-300 via-purple-300 to-fuchsia-300 bg-clip-text text-transparent">
-      GHOST XMD
-    </h1>
-    <p class="text-center text-sm text-gray-400 mt-1 mb-6">
-      Instant WhatsApp Pairing Code Generator
-    </p>
+    <!-- Ghost Emblem & Header -->
+    <div class="flex flex-col items-center text-center mb-6">
+      <div
+        class="w-16 h-16 rounded-2xl flex items-center justify-center mb-3.5"
+        style="background: var(--accent-soft); border: 1px solid var(--panel-border);"
+      >
+        <i class="fa-solid fa-user-secret text-2xl" style="color: var(--accent);"></i>
+      </div>
+      <div class="text-[11px] font-mono-tech uppercase tracking-[0.22em]" style="color: var(--accent-cyan);">
+        ROOT // PAIRING GATEWAY
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-wider mt-0.5">
+        GHOST XMD
+      </h1>
+      <p class="text-xs font-mono-tech mt-1" style="color: var(--text-muted);">
+        $ ghost-cli --pair --mode=instant
+      </p>
+    </div>
 
-    <!-- Server Status & Selector -->
-    <section class="glass-inner rounded-2xl p-4 mb-4">
+    <!-- Server Telemetry & Selector -->
+    <section class="cyber-sub rounded-xl p-4 mb-4">
       <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/20 flex items-center justify-center text-indigo-300 shrink-0">
-            <i class="fa-solid fa-server text-sm"></i>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="serverTitle" class="font-semibold text-sm font-mono-tech truncate">SERVER_01</span>
+            <span
+              id="serverBadge"
+              class="text-[10px] font-mono-tech px-2 py-0.5 rounded font-semibold uppercase"
+              style="background: var(--accent-soft); color: var(--accent);"
+            >
+              ONLINE
+            </span>
           </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span id="serverTitle" class="font-semibold text-sm text-white truncate">Server 1</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-medium">ONLINE</span>
-            </div>
-            <div class="flex items-center flex-wrap gap-3 text-xs text-gray-400 mt-1">
-              <span class="flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse inline-block"></span>
-                Active: <strong id="activeCount" class="text-gray-200 font-semibold">31</strong>
-              </span>
-              <span class="flex items-center gap-1.5">
-                <i class="fa-solid fa-users text-indigo-400 text-[11px]"></i>
-                Slot: <strong id="limitCount" class="text-gray-200 font-semibold">31/50</strong>
-              </span>
-            </div>
+          <div class="flex items-center flex-wrap gap-3 text-xs font-mono-tech mt-1.5" style="color: var(--text-muted);">
+            <span>ACTIVE: <strong id="activeCount" style="color: var(--text-main);">31</strong></span>
+            <span>NODES: <strong id="limitCount" style="color: var(--text-main);">31/50</strong></span>
+            <span>PING: <strong id="pingValue" style="color: var(--accent-cyan);">--ms</strong></span>
           </div>
         </div>
 
-        <select
-          id="serverSelect"
-          onchange="updateServerInfo()"
-          aria-label="Select Server"
-          class="bg-[#121424] border border-white/10 text-xs font-medium text-gray-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-indigo-400 cursor-pointer shrink-0"
-        >
-          <option value="server1" data-name="Server 1" data-active="31" data-limit="31/50" data-percent="62">Server 1</option>
-          <option value="server2" data-name="Server 2" data-active="18" data-limit="18/50" data-percent="36">Server 2</option>
-        </select>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <select
+            id="serverSelect"
+            onchange="onServerChange()"
+            aria-label="Select Server"
+            class="rounded-lg px-2.5 py-2 text-xs font-mono-tech font-medium focus:outline-none cursor-pointer"
+            style="background: var(--bg-base); color: var(--text-main); border: 1px solid var(--sub-border);"
+          >
+            <option value="server1" data-code-name="SERVER_01" data-active="31" data-limit="31/50" data-percent="62">Server 1</option>
+            <option value="server2" data-code-name="SERVER_02" data-active="18" data-limit="18/50" data-percent="36">Server 2</option>
+          </select>
+
+          <button
+            id="refreshBtn"
+            type="button"
+            onclick="checkLiveStatus()"
+            title="Refresh Server Status"
+            aria-label="Refresh Server Status"
+            class="w-9 h-9 rounded-lg flex items-center justify-center cursor-pointer"
+            style="background: var(--bg-base); color: var(--accent); border: 1px solid var(--sub-border);"
+          >
+            <i id="refreshIcon" class="fa-solid fa-rotate text-xs"></i>
+          </button>
+        </div>
       </div>
 
-      <!-- Capacity Meter -->
-      <div class="mt-3.5 pt-3 border-t border-white/5">
-        <div class="flex justify-between text-[11px] text-gray-400 mb-1.5">
-          <span>Server Load</span>
-          <span id="loadPercent" class="text-indigo-300 font-medium">62%</span>
+      <!-- Load Bar -->
+      <div class="mt-3.5 pt-3" style="border-top: 1px solid var(--sub-border);">
+        <div class="flex justify-between text-[11px] font-mono-tech mb-1.5" style="color: var(--text-muted);">
+          <span>CAPACITY_LOAD</span>
+          <span id="loadPercent" style="color: var(--accent);">62%</span>
         </div>
-        <div class="w-full h-1.5 rounded-full bg-white/5 overflow-hidden">
+        <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--meter-track);">
           <div
             id="loadBar"
-            class="h-full rounded-full bg-gradient-to-r from-indigo-400 to-fuchsia-400 transition-all duration-300"
-            style="width: 62%;"
+            class="h-full rounded-full transition-all duration-300"
+            style="width: 62%; background: linear-gradient(90deg, var(--accent), var(--accent-cyan));"
           ></div>
         </div>
       </div>
     </section>
 
-    <!-- Quick Setup Info -->
-    <section class="glass-inner rounded-2xl p-4 mb-5 flex items-start gap-3">
-      <div class="w-7 h-7 rounded-lg bg-purple-500/15 border border-purple-400/20 text-purple-300 flex items-center justify-center shrink-0 mt-0.5 text-xs">
-        <i class="fa-solid fa-bolt"></i>
+    <!-- Quick Protocol Note -->
+    <section class="cyber-sub rounded-xl p-3.5 mb-5 flex items-start gap-3">
+      <div
+        class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 text-xs font-mono-tech"
+        style="background: var(--accent-soft); color: var(--accent);"
+      >
+        <i class="fa-solid fa-terminal"></i>
       </div>
-      <div>
-        <h2 class="font-semibold text-sm text-white mb-0.5">Quick Setup</h2>
-        <p class="text-xs text-gray-400 leading-relaxed">
-          Pick an active server and enter your WhatsApp number with country code to generate your pairing code in seconds.
-        </p>
+      <div class="text-xs leading-relaxed" style="color: var(--text-muted);">
+        <span class="font-semibold" style="color: var(--text-main);">Protocol:</span>
+        Select target node, enter full WhatsApp number with country code, and pull your link code directly.
       </div>
     </section>
 
-    <!-- Phone Number Input -->
+    <!-- Target Number Input -->
     <div class="mb-2">
-      <label for="phoneInput" class="block text-sm font-medium text-gray-200 mb-2">
-        WhatsApp Number
+      <label for="phoneInput" class="block text-xs font-mono-tech uppercase tracking-wider mb-2" style="color: var(--text-muted);">
+        Target WhatsApp Number
       </label>
       <div class="relative">
-        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-indigo-300/80 pointer-events-none">
-          <i class="fa-solid fa-phone text-xs"></i>
+        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center font-mono-tech text-xs pointer-events-none" style="color: var(--accent);">
+          +
         </span>
         <input
           type="tel"
           id="phoneInput"
           placeholder="917489501087"
           autocomplete="tel"
-          class="w-full glass-inner rounded-xl py-3.5 pl-11 pr-4 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-indigo-400 transition"
+          class="w-full cyber-sub rounded-xl py-3.5 pl-8 pr-4 text-sm font-mono-tech focus:outline-none"
+          style="color: var(--text-main);"
         />
       </div>
-      <div class="flex items-center justify-between gap-2 mt-2 text-xs text-gray-400">
-        <span class="flex items-center gap-1.5">
-          <i class="fa-solid fa-circle-info text-indigo-400"></i>
-          Country code required (e.g., 91 for India)
-        </span>
-      </div>
-      <p id="inputError" class="hidden text-xs text-rose-400 mt-1.5 flex items-center gap-1.5">
+      <p class="text-[11px] font-mono-tech mt-2 flex items-center gap-1.5" style="color: var(--text-muted);">
+        <i class="fa-solid fa-shield-halved text-xs" style="color: var(--accent-cyan);"></i>
+        Include country prefix (e.g. 91 for India)
+      </p>
+      <p id="inputError" class="hidden text-xs font-mono-tech text-rose-400 mt-1.5 flex items-center gap-1.5">
         <i class="fa-solid fa-triangle-exclamation"></i>
-        <span>Please enter a valid WhatsApp number with country code.</span>
+        <span>Invalid target number. Minimum 10 digits required.</span>
       </p>
     </div>
 
-    <!-- Generate Button -->
+    <!-- Execute Button -->
     <button
       id="generateBtn"
+      type="button"
       onclick="generateCode()"
-      class="w-full premium-btn text-white font-semibold text-sm py-3.5 rounded-xl mt-4 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+      class="w-full cyber-btn text-white font-mono-tech font-semibold text-xs sm:text-sm uppercase tracking-wider py-3.5 rounded-xl mt-4 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
     >
-      <i class="fa-solid fa-key text-xs"></i>
+      <i class="fa-solid fa-code text-xs"></i>
       <span id="btnLabel">Generate Pairing Code</span>
     </button>
 
-    <!-- Result Box -->
-    <div id="resultBox" class="hidden mt-5 glass-inner rounded-2xl p-5 text-center border border-indigo-400/25">
-      <p id="statusText" class="text-xs text-gray-400 mb-2">Your Pairing Code</p>
-      <div id="pairingCode" class="text-2xl sm:text-3xl font-mono font-bold tracking-[0.22em] text-emerald-400 code-display py-2 select-all">
+    <!-- Output Terminal Box -->
+    <div id="resultBox" class="hidden mt-5 cyber-sub rounded-xl p-5 text-center" style="border-color: var(--accent);">
+      <p id="statusText" class="text-xs font-mono-tech mb-2" style="color: var(--text-muted);">AWAITING_TOKEN</p>
+      <div
+        id="pairingCode"
+        class="text-2xl sm:text-3xl font-mono-tech font-bold tracking-[0.22em] py-2 select-all"
+        style="color: var(--accent);"
+      >
         ---- ----
       </div>
       <button
         id="copyBtn"
+        type="button"
         onclick="copyCode()"
-        class="mt-3 inline-flex items-center gap-1.5 text-xs font-medium bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/25 text-indigo-200 px-4 py-2 rounded-xl transition cursor-pointer"
+        class="mt-3 inline-flex items-center gap-1.5 text-xs font-mono-tech px-4 py-2 rounded-lg cursor-pointer"
+        style="background: var(--accent-soft); color: var(--text-main); border: 1px solid var(--panel-border);"
       >
         <i class="fa-regular fa-copy"></i>
-        <span>Copy Code</span>
+        <span>COPY_CODE</span>
       </button>
     </div>
 
-    <!-- Footer Credit -->
-    <footer class="mt-6 pt-4 border-t border-white/10 text-center">
-      <p class="text-[11px] uppercase tracking-widest text-gray-500">
-        Powered by <span class="font-bold text-indigo-300 tracking-wider">DEVA NAYAK</span>
+    <!-- Footer Attribution -->
+    <footer class="mt-6 pt-4 text-center" style="border-top: 1px solid var(--sub-border);">
+      <p class="text-[11px] font-mono-tech uppercase tracking-widest" style="color: var(--text-muted);">
+        POWERED BY <span class="font-bold tracking-wider" style="color: var(--accent);">DEVA NAYAK</span>
       </p>
     </footer>
   </main>
 
   <script>
-    function updateServerInfo() {
-      const select = document.getElementById("serverSelect");
-      const option = select.options[select.selectedIndex];
-      const percent = option.dataset.percent || "50";
+    const FALLBACK_SERVERS = {
+      server1: { codeName: "SERVER_01", active: 31, limitText: "31/50", percent: 62, online: true },
+      server2: { codeName: "SERVER_02", active: 18, limitText: "18/50", percent: 36, online: true }
+    };
 
-      document.getElementById("serverTitle").innerText = option.dataset.name;
-      document.getElementById("activeCount").innerText = option.dataset.active;
-      document.getElementById("limitCount").innerText = option.dataset.limit;
+    function initTheme() {
+      const savedTheme = localStorage.getItem("ghost_xmd_theme") || "dark";
+      applyTheme(savedTheme);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("ghost_xmd_theme", theme);
+
+      const icon = document.getElementById("themeIcon");
+      const label = document.getElementById("themeLabel");
+      if (theme === "light") {
+        icon.className = "fa-solid fa-moon text-indigo-500 text-xs";
+        label.innerText = "DARK";
+      } else {
+        icon.className = "fa-solid fa-sun text-amber-400 text-xs";
+        label.innerText = "LIGHT";
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(current === "dark" ? "light" : "dark");
+    }
+
+    function renderServerState(serverKey, info, pingMs = null) {
+      const select = document.getElementById("serverSelect");
+      const opt = Array.from(select.options).find((o) => o.value === serverKey);
+      const codeName = info.codeName || opt?.dataset.codeName || serverKey.toUpperCase();
+      const active = info.active ?? opt?.dataset.active ?? "--";
+      const limitText = info.limitText || opt?.dataset.limit || "--/50";
+      const percent = Math.max(0, Math.min(100, Number(info.percent ?? opt?.dataset.percent ?? 50)));
+      const online = info.online !== false;
+
+      document.getElementById("serverTitle").innerText = codeName;
+      document.getElementById("activeCount").innerText = active;
+      document.getElementById("limitCount").innerText = limitText;
       document.getElementById("loadPercent").innerText = `${percent}%`;
       document.getElementById("loadBar").style.width = `${percent}%`;
+      document.getElementById("pingValue").innerText = pingMs !== null ? `${pingMs}ms` : "--ms";
+
+      const badge = document.getElementById("serverBadge");
+      const dot = document.getElementById("telemetryDot");
+      if (online) {
+        badge.innerText = "ONLINE";
+        badge.style.color = "var(--accent)";
+        badge.style.background = "var(--accent-soft)";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+      } else {
+        badge.innerText = "OFFLINE";
+        badge.style.color = "#f87171";
+        badge.style.background = "rgba(248, 113, 113, 0.15)";
+        dot.className = "w-2 h-2 rounded-full bg-rose-400";
+      }
+    }
+
+    function onServerChange() {
+      const serverKey = document.getElementById("serverSelect").value;
+      renderServerState(serverKey, FALLBACK_SERVERS[serverKey] || {});
+      checkLiveStatus();
+    }
+
+    async function checkLiveStatus() {
+      const serverKey = document.getElementById("serverSelect").value;
+      const refreshIcon = document.getElementById("refreshIcon");
+      const telemetryMode = document.getElementById("telemetryMode");
+      const fallback = FALLBACK_SERVERS[serverKey] || {};
+
+      refreshIcon.classList.add("fa-spin");
+      const start = performance.now();
+
+      try {
+        const res = await fetch(`/api/status?server=${encodeURIComponent(serverKey)}`, {
+          cache: "no-store"
+        });
+        const latency = Math.round(performance.now() - start);
+
+        if (!res.ok) {
+          throw new Error("Status endpoint unavailable");
+        }
+
+        const data = await res.json();
+        const serverPayload = data.servers?.[serverKey] || data;
+
+        const active = serverPayload.active ?? fallback.active;
+        const max = serverPayload.max ?? serverPayload.limit ?? 50;
+        const limitText = serverPayload.limitText || `${active}/${max}`;
+        const percent =
+          serverPayload.percent ??
+          (typeof active === "number" && Number(max) > 0
+            ? Math.round((active / Number(max)) * 100)
+            : fallback.percent);
+
+        renderServerState(
+          serverKey,
+          {
+            codeName: serverPayload.codeName || fallback.codeName,
+            active,
+            limitText,
+            percent,
+            online: serverPayload.online !== false
+          },
+          serverPayload.ping ?? latency
+        );
+        telemetryMode.innerText = "LIVE API SYNC";
+      } catch {
+        const latency = Math.round(performance.now() - start);
+        renderServerState(serverKey, fallback, latency < 2000 ? latency : null);
+        telemetryMode.innerText = "STANDBY CACHE";
+      } finally {
+        refreshIcon.classList.remove("fa-spin");
+      }
     }
 
     async function generateCode() {
@@ -255,9 +433,9 @@
 
       inputError.classList.add("hidden");
       btn.disabled = true;
-      btnLabel.innerText = "Generating...";
+      btnLabel.innerText = "Executing Pair Request...";
       resultBox.classList.remove("hidden");
-      statusEl.innerText = "Connecting to Ghost server...";
+      statusEl.innerText = "HANDSHAKING WITH NODE...";
       codeEl.innerText = "WAIT...";
 
       try {
@@ -268,21 +446,21 @@
         try {
           data = JSON.parse(text);
         } catch {
-          statusEl.innerText = `HTTP ${res.status}`;
-          codeEl.innerText = text.slice(0, 60) || "Invalid response";
+          statusEl.innerText = `HTTP_${res.status}`;
+          codeEl.innerText = text.slice(0, 60) || "INVALID_PAYLOAD";
           return;
         }
 
         if (res.ok && data.code) {
-          statusEl.innerText = "Enter this code in WhatsApp > Linked Devices";
+          statusEl.innerText = "Enter code in WhatsApp > Linked Devices";
           codeEl.innerText = data.code;
         } else {
-          statusEl.innerText = `Error (${res.status})`;
-          codeEl.innerText = data.error || "Failed to generate";
+          statusEl.innerText = `ERR_${res.status}`;
+          codeEl.innerText = data.error || "PAIR_FAILED";
         }
       } catch (err) {
-        statusEl.innerText = "Network Error";
-        codeEl.innerText = err.message || "Request failed";
+        statusEl.innerText = "NETWORK_DROP";
+        codeEl.innerText = err.message || "REQUEST_FAILED";
       } finally {
         btn.disabled = false;
         btnLabel.innerText = "Generate Pairing Code";
@@ -295,11 +473,15 @@
 
       navigator.clipboard.writeText(code);
       const copyBtn = document.getElementById("copyBtn");
-      copyBtn.innerHTML = '<i class="fa-solid fa-check text-emerald-400"></i><span>Copied!</span>';
+      copyBtn.innerHTML = '<i class="fa-solid fa-check"></i><span>COPIED</span>';
       setTimeout(() => {
-        copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i><span>Copy Code</span>';
+        copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i><span>COPY_CODE</span>';
       }, 2000);
     }
+
+    initTheme();
+    checkLiveStatus();
+    setInterval(checkLiveStatus, 30000);
   </script>
 </body>
 </html>
