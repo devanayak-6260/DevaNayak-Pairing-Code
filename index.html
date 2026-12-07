@@ -142,7 +142,7 @@ footer span{color:var(--gold)}
 
   async function checkStatus() {
     try {
-      const data = await api("/api/status");
+      const data = await api(`/api/status?server=${encodeURIComponent(selectedServer)}`);
       const online = data.online === true || data.status === "online";
       $("liveDot").classList.toggle("live", online);
       $("liveText").textContent = online ? "STATUS ONLINE" : "SERVER OFFLINE";
