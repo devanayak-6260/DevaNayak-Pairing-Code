@@ -16,16 +16,15 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;ba
 .pill{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border:1px solid #49316c;border-radius:30px;background:#0b0718d9;font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:1px;box-shadow:0 0 18px #8c00ff22}
 .dot{width:9px;height:9px;border-radius:50%;background:#888;box-shadow:0 0 10px currentColor}.dot.live{background:var(--green);color:var(--green)}
 .hero{text-align:center;padding:12px 12px 24px;position:relative}
-.logo-stage{position:relative;display:inline-flex;align-items:flex-end;justify-content:center;margin:0 auto 10px;padding-top:34px}
-.wing-crown{position:absolute;top:0;left:50%;transform:translateX(-50%);width:64px;height:38px;z-index:3;filter:drop-shadow(0 0 10px #ffca4299)}
-.angel-wing{width:108px;height:102px;flex:0 0 auto;filter:drop-shadow(0 0 12px #ffca4277) drop-shadow(0 0 22px #a100ff66);animation:wingLift 3s ease-in-out infinite}
-.angel-wing.left{margin-right:-16px;transform-origin:right bottom}
-.angel-wing.right{margin-left:-16px;transform-origin:left bottom;animation-delay:.3s}
-@keyframes wingLift{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-3px) rotate(1.2deg)}}
-.angel-wing.right{animation-name:wingLiftR}
-@keyframes wingLiftR{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-3px) rotate(-1.2deg)}}
-.emblem{width:104px;height:104px;margin:0;border-radius:50%;display:grid;place-items:center;background:#10071d;border:3px solid var(--gold);box-shadow:0 0 0 7px #ffcb4212,0 0 34px #ffb30099,0 0 24px #b400ff77;position:relative;overflow:hidden;padding:0;z-index:2}
-.emblem img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:50%;border:0}
+.logo-frame{position:relative;width:152px;height:152px;margin:0 auto 10px;display:grid;place-items:center}
+.cyber-ring{position:absolute;inset:6px;border-radius:50%;border:2px dashed rgba(255,202,66,.75);box-shadow:0 0 22px rgba(255,36,212,.45),inset 0 0 18px rgba(33,207,255,.35);animation:ringSpin 12s linear infinite;pointer-events:none}
+.cyber-ring:after{content:"";position:absolute;inset:7px;border-radius:50%;border:2px solid rgba(33,207,255,.55);border-top-color:var(--pink);border-bottom-color:var(--gold)}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+.spark-badge{position:absolute;font-family:Orbitron,sans-serif;font-size:10px;font-weight:800;letter-spacing:1px;padding:3px 8px;border-radius:999px;background:#090517;border:1px solid var(--gold);color:var(--gold);box-shadow:0 0 12px rgba(255,202,66,.55);z-index:3;pointer-events:none}
+.spark-badge.top{top:0;left:50%;transform:translateX(-50%)}
+.spark-badge.bottom{bottom:0;left:50%;transform:translateX(-50%);border-color:var(--pink);color:#ff8ae8;box-shadow:0 0 12px rgba(255,36,212,.65)}
+.emblem{width:104px;height:104px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:#10071d;border:3px solid var(--gold);box-shadow:0 0 0 7px #ffcb4212,0 0 34px #ffb30099,0 0 24px #b400ff77;position:relative;overflow:hidden;padding:0;z-index:2}.emblem img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:50%;border:0}
+.emblem:before,.emblem:after{content:"";position:absolute;width:45px;height:2px;top:50%;background:linear-gradient(90deg,transparent,var(--gold),transparent)}.emblem:before{right:100%;transform:rotate(18deg)}.emblem:after{left:100%;transform:rotate(-18deg)}
 h1{margin:0;font:900 clamp(27px,6vw,58px)/1.05 Orbitron,sans-serif;letter-spacing:1px;text-transform:uppercase;text-shadow:0 0 12px #b15bff,0 4px 0 #25103d}
 h1 span{display:block;color:var(--gold);font-size:.72em;margin-top:7px;text-shadow:0 0 16px #ff9d20}
 .powered{display:inline-block;margin-top:15px;padding:8px 26px;border-top:2px solid var(--pink);border-bottom:2px solid var(--pink);font:700 clamp(12px,2.6vw,17px) Orbitron,sans-serif;letter-spacing:2px;color:#fff;text-shadow:0 0 12px var(--pink);background:linear-gradient(90deg,transparent,#5e087a88,transparent)}
@@ -57,7 +56,7 @@ h1 span{display:block;color:var(--gold);font-size:.72em;margin-top:7px;text-shad
 .status{padding:13px 10px;text-align:center;border-right:1px solid #263d68}.status:last-child{border:0}.status small{display:block;color:#c9c0d7;font:11px Orbitron,sans-serif;letter-spacing:.5px}.status strong{display:block;margin-top:5px;color:var(--green);font:700 14px Orbitron,sans-serif}
 footer{text-align:center;color:#c7b6df;font:700 12px Orbitron,sans-serif;letter-spacing:2px;margin:20px 0 0}
 footer span{color:var(--gold)}
-@media(max-width:620px){.shell{width:calc(100% - 18px);margin:12px auto 24px}.topline{margin-bottom:10px}.pill{font-size:9px;padding:8px 10px}.logo-stage{padding-top:26px}.wing-crown{width:48px;height:29px}.angel-wing{width:68px;height:66px}.angel-wing.left{margin-right:-10px}.angel-wing.right{margin-left:-10px}.emblem{width:82px;height:82px;font-size:34px}.panel{padding:16px 12px;border-radius:17px}.servers{gap:7px}.server{padding:12px 5px;min-height:94px}.server strong{font-size:11px}.server small{font-size:11px}.server .ico{font-size:21px}.input-wrap{padding:9px 11px}.input-wrap input{font-size:17px}.hint{margin-left:0}.code{letter-spacing:3px;padding:12px 14px}.copy{width:100%}.statusbar{grid-template-columns:repeat(2,1fr)}.status:nth-child(2){border-right:0}.status:nth-child(-n+2){border-bottom:1px solid #263d68}.steps{justify-content:flex-start}.step{font-size:13px}}
+@media(max-width:620px){.shell{width:calc(100% - 18px);margin:12px auto 24px}.topline{margin-bottom:10px}.pill{font-size:9px;padding:8px 10px}.logo-frame{width:124px;height:124px}.cyber-ring{inset:4px}.spark-badge{font-size:8px;padding:2px 6px}.emblem{width:82px;height:82px;font-size:34px}.panel{padding:16px 12px;border-radius:17px}.servers{gap:7px}.server{padding:12px 5px;min-height:94px}.server strong{font-size:11px}.server small{font-size:11px}.server .ico{font-size:21px}.input-wrap{padding:9px 11px}.input-wrap input{font-size:17px}.hint{margin-left:0}.code{letter-spacing:3px;padding:12px 14px}.copy{width:100%}.statusbar{grid-template-columns:repeat(2,1fr)}.status:nth-child(2){border-right:0}.status:nth-child(-n+2){border-bottom:1px solid #263d68}.steps{justify-content:flex-start}.step{font-size:13px}}
 </style>
 </head>
 <body>
@@ -68,40 +67,11 @@ footer span{color:var(--gold)}
   </div>
 
   <header class="hero">
-    <div class="logo-stage">
-      <svg class="wing-crown" viewBox="0 0 80 48" fill="none" aria-hidden="true">
-        <path d="M12 36L6 12L24 23L40 7L56 23L74 12L68 36H12Z" fill="#ffca42" stroke="#fff6cf" stroke-width="2.2" stroke-linejoin="round"/>
-        <rect x="14" y="34" width="52" height="7" rx="3" fill="#ffe38a" stroke="#fff8dc" stroke-width="1.8"/>
-        <circle cx="40" cy="24" r="3.2" fill="#ff24d4"/>
-        <circle cx="24" cy="28" r="2.4" fill="#21cfff"/>
-        <circle cx="56" cy="28" r="2.4" fill="#21cfff"/>
-      </svg>
-
-      <svg class="angel-wing left" viewBox="0 0 120 112" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="refWingL" x1="112" y1="8" x2="12" y2="104" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#fff8d6"/>
-            <stop offset="55%" stop-color="#f6f1ff"/>
-            <stop offset="100%" stop-color="#d7b6ff"/>
-          </linearGradient>
-        </defs>
-        <path d="M110 12C108 32 95 47 76 54C93 52 106 55 114 63C98 67 83 68 68 65C85 70 97 76 104 85C88 86 73 83 59 77C72 85 81 93 86 102C70 100 56 94 45 84C53 93 57 100 57 107C43 102 33 93 27 81C29 90 27 97 22 102C15 92 14 79 19 65C13 71 8 73 4 72C7 59 17 48 31 41C19 42 11 40 6 35C18 27 33 24 49 26C37 20 29 14 25 7C43 8 60 15 73 27C74 17 82 10 96 6C101 5 106 7 110 12Z" fill="url(#refWingL)" stroke="#140926" stroke-width="3.2" stroke-linejoin="round"/>
-        <path d="M98 22C82 35 62 45 38 50M94 38C76 47 57 54 35 58M88 54C71 61 54 66 36 69M80 70C65 75 50 78 36 80" stroke="#2a124d" stroke-width="2.2" stroke-linecap="round"/>
-      </svg>
-
+    <div class="logo-frame">
+      <span class="spark-badge top">⚡ ELITE CORE</span>
+      <div class="cyber-ring" aria-hidden="true"></div>
       <div class="emblem"><img src="https://i.ibb.co/XxtXNjn4/file-00000000ba8881f4b763a53a690a0f0a.png" alt="Deva Nayak logo photo" referrerpolicy="no-referrer"></div>
-
-      <svg class="angel-wing right" viewBox="0 0 120 112" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="refWingR" x1="8" y1="8" x2="108" y2="104" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#fff8d6"/>
-            <stop offset="55%" stop-color="#f6f1ff"/>
-            <stop offset="100%" stop-color="#d7b6ff"/>
-          </linearGradient>
-        </defs>
-        <path d="M10 12C12 32 25 47 44 54C27 52 14 55 6 63C22 67 37 68 52 65C35 70 23 76 16 85C32 86 47 83 61 77C48 85 39 93 34 102C50 100 64 94 75 84C67 93 63 100 63 107C77 102 87 93 93 81C91 90 93 97 98 102C105 92 106 79 101 65C107 71 112 73 116 72C113 59 103 48 89 41C101 42 109 40 114 35C102 27 87 24 71 26C83 20 91 14 95 7C77 8 60 15 47 27C46 17 38 10 24 6C19 5 14 7 10 12Z" fill="url(#refWingR)" stroke="#140926" stroke-width="3.2" stroke-linejoin="round"/>
-        <path d="M22 22C38 35 58 45 82 50M26 38C44 47 63 54 85 58M32 54C49 61 66 66 84 69M40 70C55 75 70 78 84 80" stroke="#2a124d" stroke-width="2.2" stroke-linecap="round"/>
-      </svg>
+      <span class="spark-badge bottom">✦ XMD MODE</span>
     </div>
     <h1>DEVA NAYAK<span>PAIRING CODE</span></h1>
     <div class="powered">POWERED BY DEVA NAYAK</div>
