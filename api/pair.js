@@ -6,11 +6,15 @@ export default async function handler(req, res) {
   }
 
   const SERVERS = {
+    "1": process.env.SERVER1_URL,
+    "2": process.env.SERVER2_URL,
+    "3": process.env.SERVER3_URL,
     server1: process.env.SERVER1_URL,
     server2: process.env.SERVER2_URL,
+    server3: process.env.SERVER3_URL,
   };
 
-  const targetServer = (SERVERS[server] || SERVERS.server1 || "").replace(/\/+$/, "");
+  const targetServer = (SERVERS[server] || SERVERS["1"] || "").replace(/\/+$/, "");
 
   if (!targetServer) {
     return res.status(500).json({ error: "Server URL is not configured in Vercel" });
