@@ -12,7 +12,7 @@
 body{margin:0;min-height:100vh;color:var(--white);font-family:'Rajdhani',Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#29104a 0,#10091e 38%,#05030c 78%);overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(154,54,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(154,54,255,.12) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
 .shell{width:min(1080px,calc(100% - 28px));margin:28px auto 36px;position:relative}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 6px 18px;flex-wrap:wrap}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 6px 18px}
 .pill{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border:1px solid #49316c;border-radius:30px;background:#0b0718d9;font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:1px;box-shadow:0 0 18px #8c00ff22}
 .dot{width:9px;height:9px;border-radius:50%;background:#888;box-shadow:0 0 10px currentColor}.dot.live{background:var(--green);color:var(--green)}
 .hero{text-align:center;padding:12px 12px 24px;position:relative}
@@ -43,55 +43,32 @@ h1 span{display:block;color:var(--gold);font-size:.72em;margin-top:7px;text-shad
 .server .ico{font-size:25px;display:block;margin-bottom:4px;color:var(--blue);text-shadow:0 0 12px currentColor}
 .server.active .ico{color:#db61ff}
 .server strong{display:block;font:700 15px Orbitron,sans-serif}.server small{color:#c4b8d7;font-size:13px;letter-spacing:1px}
-.field-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px;flex-wrap:wrap}
-.field-label{display:block;font:700 13px Orbitron,sans-serif;letter-spacing:.8px;margin:0}
-.preview-badge{font:700 12px Orbitron,sans-serif;color:var(--gold);background:#1a0f33;border:1px solid #59368f;padding:5px 11px;border-radius:20px;letter-spacing:.5px}
-.input-group{display:grid;grid-template-columns:minmax(150px,225px) 1fr;gap:10px}
-.country-select{border:1px solid #4387ce;border-radius:15px;padding:10px 12px;background:#030711;color:#fff;font:700 16px Rajdhani,sans-serif;outline:0;cursor:pointer;box-shadow:inset 0 0 18px #1b8cff16}
-.country-select:focus{border-color:var(--pink)}
-.country-select option{background:#0b0718;color:#fff}
+.field-label{display:block;font:700 13px Orbitron,sans-serif;letter-spacing:.8px;margin:0 0 10px}
 .input-wrap{display:flex;align-items:center;gap:12px;border:1px solid #4387ce;border-radius:15px;padding:10px 15px;background:#030711;box-shadow:inset 0 0 18px #1b8cff16}
-.input-wrap:focus-within{border-color:var(--pink)}
-.whatsapp{font-size:26px;color:#22e88d}.input-wrap input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:600 20px Rajdhani,sans-serif;letter-spacing:1px}.input-wrap input::placeholder{color:#706b80}
-.hint{color:var(--muted);font-size:13px;margin:7px 0 0}
-.history-box{margin-top:14px;padding-top:12px;border-top:1px solid #2b1e4a}
-.history-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:#c9bedb}
-.history-clear{background:transparent;border:0;color:#ff8095;font:700 11px Orbitron,sans-serif;cursor:pointer;letter-spacing:.5px;padding:2px 6px}
-.history-clear:hover{text-decoration:underline}
-.history-list{display:flex;flex-wrap:wrap;gap:8px}
-.history-chip{background:#120b26;border:1px solid #452e75;color:#efe7ff;border-radius:20px;padding:5px 12px;font:600 14px Rajdhani,sans-serif;cursor:pointer;transition:.15s}
-.history-chip:hover{border-color:var(--blue);background:#191036}
-.action-row{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:19px;align-items:center}
-.generate{width:100%;padding:16px 18px;border:2px solid var(--gold);border-radius:50px;background:linear-gradient(100deg,#5d0a9c,#b400e8 55%,#6506a8);color:white;font:800 clamp(13px,3vw,18px) Orbitron,sans-serif;letter-spacing:1px;cursor:pointer;box-shadow:0 0 18px #e400ff88,0 0 30px #ffb52c33,inset 0 1px 0 #ffffff55;transition:.2s}
+.whatsapp{font-size:30px;color:#22e88d}.input-wrap input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:600 20px Rajdhani,sans-serif;letter-spacing:1px}.input-wrap input::placeholder{color:#706b80}
+.hint{color:var(--muted);font-size:13px;margin:7px 0 0 48px}
+.generate{width:100%;margin-top:19px;padding:16px 18px;border:2px solid var(--gold);border-radius:50px;background:linear-gradient(100deg,#5d0a9c,#b400e8 55%,#6506a8);color:white;font:800 clamp(13px,3vw,18px) Orbitron,sans-serif;letter-spacing:1px;cursor:pointer;box-shadow:0 0 18px #e400ff88,0 0 30px #ffb52c33,inset 0 1px 0 #ffffff55;transition:.2s}
 .generate:hover{filter:brightness(1.2);transform:translateY(-2px)}.generate:disabled{opacity:.65;cursor:wait;transform:none}
-.reset-btn{padding:16px 18px;border:1px solid #6b4fa1;border-radius:50px;background:#0b0719;color:#e8defc;font:700 12px Orbitron,sans-serif;letter-spacing:1px;cursor:pointer;transition:.2s}
-.reset-btn:hover{border-color:var(--pink);color:#fff}
 .result{border-color:#a21bd6;box-shadow:0 0 25px #c000ff35,inset 0 0 24px #7800ff19}
-.result-top{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.result-title{text-align:center;font:700 16px Orbitron,sans-serif;letter-spacing:1px;margin:0}
-.timer-badge{font:700 12px Orbitron,sans-serif;padding:5px 12px;border-radius:20px;border:1px solid var(--blue);color:var(--blue);background:#051324;letter-spacing:.8px}
-.timer-badge.warn{border-color:var(--gold);color:var(--gold)}
-.timer-badge.expired{border-color:#ff657d;color:#ff657d}
+.result-title{text-align:center;font:700 16px Orbitron,sans-serif;letter-spacing:1px;margin:0 0 18px}
 .code-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
 .code{font:900 clamp(27px,6vw,48px) Orbitron,sans-serif;letter-spacing:5px;color:#a7f4ff;text-shadow:0 0 10px #00caff,0 0 25px #009dff;background:#020a18;border:1px solid #25baff;border-radius:13px;padding:13px 20px;min-width:0;overflow-wrap:anywhere;text-align:center;box-shadow:inset 0 0 22px #008cff33,0 0 18px #00aaff55}
 .copy{border:1px solid var(--gold);border-radius:12px;background:linear-gradient(145deg,#553800,#15101a);color:#ffe59a;padding:13px 18px;font:700 13px Orbitron,sans-serif;cursor:pointer;min-height:52px}
-.copy:disabled{opacity:.45;cursor:not-allowed}
 .message{text-align:center;min-height:24px;margin:12px 0 0;color:var(--green);font-weight:700;font-size:16px}
 .steps{margin-top:16px;border:1px solid #46316d;border-radius:12px;padding:12px 14px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;background:#050713}
 .step{display:flex;align-items:center;gap:7px;color:#e8e0f4;font-size:14px}.num{width:25px;height:25px;border-radius:50%;border:1px solid var(--blue);display:grid;place-items:center;color:white;font-weight:700}
-.statusbar{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #4269a9;border-radius:13px;overflow:hidden;background:#060b19;box-shadow:0 0 18px #007dff22}
+.statusbar{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #4269a9;border-radius:13px;overflow:hidden;background:#060b19;box-shadow:0 0 18px #007dff22}
 .status{padding:13px 10px;text-align:center;border-right:1px solid #263d68}.status:last-child{border:0}.status small{display:block;color:#c9c0d7;font:11px Orbitron,sans-serif;letter-spacing:.5px}.status strong{display:block;margin-top:5px;color:var(--green);font:700 14px Orbitron,sans-serif}
 footer{text-align:center;color:#c7b6df;font:700 12px Orbitron,sans-serif;letter-spacing:2px;margin:20px 0 0}
 footer span{color:var(--gold)}
-@media(max-width:760px){.statusbar{grid-template-columns:repeat(3,1fr)}.status:nth-child(3){border-right:0}.status:nth-child(-n+3){border-bottom:1px solid #263d68}}
-@media(max-width:620px){.shell{width:calc(100% - 18px);margin:12px auto 24px}.topline{margin-bottom:10px}.pill{font-size:9px;padding:8px 10px}.logo-frame{width:130px;height:130px}.orbit-mid{inset:8px}.orbit-inner{inset:15px}.emblem{width:82px;height:82px;font-size:34px}.panel{padding:16px 12px;border-radius:17px}.servers{gap:7px}.server{padding:12px 5px;min-height:94px}.server strong{font-size:11px}.server small{font-size:11px}.server .ico{font-size:21px}.input-group{grid-template-columns:1fr}.country-select{font-size:16px}.input-wrap{padding:9px 11px}.input-wrap input{font-size:17px}.action-row{grid-template-columns:1fr}.reset-btn{width:100%}.code{letter-spacing:3px;padding:12px 14px}.copy{width:100%}.statusbar{grid-template-columns:repeat(2,1fr)}.status:nth-child(3){border-right:1px solid #263d68}.status:nth-child(2){border-right:0}.status:nth-child(-n+2){border-bottom:1px solid #263d68}.status:nth-child(3){border-bottom:1px solid #263d68}.steps{justify-content:flex-start}.step{font-size:13px}}
+@media(max-width:620px){.shell{width:calc(100% - 18px);margin:12px auto 24px}.topline{margin-bottom:10px}.pill{font-size:9px;padding:8px 10px}.logo-frame{width:130px;height:130px}.orbit-mid{inset:8px}.orbit-inner{inset:15px}.emblem{width:82px;height:82px;font-size:34px}.panel{padding:16px 12px;border-radius:17px}.servers{gap:7px}.server{padding:12px 5px;min-height:94px}.server strong{font-size:11px}.server small{font-size:11px}.server .ico{font-size:21px}.input-wrap{padding:9px 11px}.input-wrap input{font-size:17px}.hint{margin-left:0}.code{letter-spacing:3px;padding:12px 14px}.copy{width:100%}.statusbar{grid-template-columns:repeat(2,1fr)}.status:nth-child(2){border-right:0}.status:nth-child(-n+2){border-bottom:1px solid #263d68}.steps{justify-content:flex-start}.step{font-size:13px}}
 </style>
 </head>
 <body>
 <main class="shell">
   <div class="topline">
     <div class="pill"><i class="dot" id="liveDot"></i><span id="liveText">CHECKING SERVER</span></div>
-    <div class="pill">🚀 &nbsp; V2.1.0</div>
+    <div class="pill">🚀 &nbsp; V2.0.0</div>
   </div>
 
   <header class="hero">
@@ -115,64 +92,16 @@ footer span{color:var(--gold)}
   </section>
 
   <section class="panel">
-    <div class="field-row">
-      <label class="field-label" for="phone">SELECT COUNTRY &amp; ENTER WHATSAPP NUMBER</label>
-      <span class="preview-badge" id="fullNumberPreview">FULL: +91 ----------</span>
-    </div>
-
-    <div class="input-group">
-      <select class="country-select" id="countryCode" aria-label="Select country code">
-        <option value="91" selected>🇮🇳 India (+91)</option>
-        <option value="1">🇺🇸 United States (+1)</option>
-        <option value="1">🇨🇦 Canada (+1)</option>
-        <option value="44">🇬🇧 United Kingdom (+44)</option>
-        <option value="971">🇦🇪 UAE (+971)</option>
-        <option value="977">🇳🇵 Nepal (+977)</option>
-        <option value="880">🇧🇩 Bangladesh (+880)</option>
-        <option value="92">🇵🇰 Pakistan (+92)</option>
-        <option value="94">🇱🇰 Sri Lanka (+94)</option>
-        <option value="62">🇮🇩 Indonesia (+62)</option>
-        <option value="60">🇲🇾 Malaysia (+60)</option>
-        <option value="65">🇸🇬 Singapore (+65)</option>
-        <option value="966">🇸🇦 Saudi Arabia (+966)</option>
-        <option value="974">🇶🇦 Qatar (+974)</option>
-        <option value="55">🇧🇷 Brazil (+55)</option>
-        <option value="49">🇩🇪 Germany (+49)</option>
-        <option value="61">🇦🇺 Australia (+61)</option>
-      </select>
-
-      <div class="input-wrap">
-        <span class="whatsapp">◉</span>
-        <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Enter mobile number (e.g. 9876543210)" maxlength="16">
-      </div>
-    </div>
-
-    <p class="hint">Country code apne aap add ho jayega (ya aap poora number bhi type kar sakte hain, bina + ke).</p>
-
-    <div class="history-box" id="historyBox" style="display:none">
-      <div class="history-head">
-        <span>🕒 Recent Numbers:</span>
-        <button class="history-clear" id="clearHistory" type="button">CLEAR</button>
-      </div>
-      <div class="history-list" id="historyList"></div>
-    </div>
-
-    <div class="action-row">
-      <button class="generate" id="generate" type="button">⚡ &nbsp; GENERATE PAIRING CODE &nbsp; ➜</button>
-      <button class="reset-btn" id="resetBtn" type="button">↺ RESET</button>
-    </div>
+    <label class="field-label" for="phone">ENTER WHATSAPP NUMBER</label>
+    <div class="input-wrap"><span class="whatsapp">◉</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Country code + number" maxlength="16"></div>
+    <p class="hint">Enter your number with country code, without + or spaces.</p>
+    <button class="generate" id="generate" type="button">⚡ &nbsp; GENERATE PAIRING CODE &nbsp; ➜</button>
   </section>
 
   <section class="panel result">
-    <div class="result-top">
-      <h2 class="result-title">♛ &nbsp; YOUR PAIRING CODE &nbsp; ♛</h2>
-      <span class="timer-badge" id="timerBadge">EXPIRES: 02:00</span>
-    </div>
-    <div class="code-row">
-      <div class="code" id="pairCode">••••-••••</div>
-      <button class="copy" id="copy" type="button" disabled>▣ &nbsp; COPY CODE</button>
-    </div>
-    <p class="message" id="message" aria-live="polite">Select country code and enter your WhatsApp number.</p>
+    <h2 class="result-title">♛ &nbsp; YOUR PAIRING CODE &nbsp; ♛</h2>
+    <div class="code-row"><div class="code" id="pairCode">••••-••••</div><button class="copy" id="copy" type="button" disabled>▣ &nbsp; COPY CODE</button></div>
+    <p class="message" id="message" aria-live="polite">Enter your WhatsApp number to generate a code.</p>
     <div class="steps">
       <strong style="color:#ffdf67">💡 STEPS:</strong>
       <span class="step"><b class="num">1</b> Open WhatsApp</span><span>➜</span>
@@ -183,28 +112,19 @@ footer span{color:var(--gold)}
 
   <section class="statusbar">
     <div class="status"><small>SERVER STATUS</small><strong id="serverStatus">CHECKING</strong></div>
-    <div class="status"><small>PING</small><strong id="pingStatus" style="color:var(--blue)">-- MS</strong></div>
     <div class="status"><small>CONNECTION</small><strong id="connectionStatus">WAITING</strong></div>
     <div class="status"><small>SECURITY</small><strong>PROTECTED</strong></div>
-    <div class="status"><small>VERSION</small><strong style="color:#d9d1ff">V2.1.0</strong></div>
+    <div class="status"><small>VERSION</small><strong style="color:#d9d1ff">V2.0.0</strong></div>
   </section>
   <footer>✦ &nbsp; <span>POWERED BY DEVA NAYAK</span> &nbsp; ✦</footer>
 </main>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const HISTORY_KEY = "deva_nayak_pair_history_v1";
-  const CODE_TTL_SECONDS = 120;
-
   let selectedServer = "1";
   let currentCode = "";
-  let timerInterval = null;
-
   const api = async (url, options) => {
-    const start = performance.now();
     const response = await fetch(url, options);
-    const ms = Math.round(performance.now() - start);
-    $("pingStatus").textContent = `${ms} MS`;
     const raw = await response.text();
     let data;
     try { data = JSON.parse(raw); } catch { data = { message: raw }; }
@@ -212,83 +132,84 @@ footer span{color:var(--gold)}
     return data;
   };
 
-  function getCombinedNumber() {
-    const cc = $("countryCode").value.replace(/\D/g, "");
-    let rawInput = $("phone").value.replace(/\D/g, "");
-    if (!rawInput) return { cc, local: "", full: "" };
-    // Agar user ne country code ke saath hi number type kar diya hai
-    if (cc && rawInput.startsWith(cc) && rawInput.length > cc.length + 6) {
-      return { cc, local: rawInput.slice(cc.length), full: rawInput };
-    }
-    // Leading 0 hata kar country code jodein
-    rawInput = rawInput.replace(/^0+/, "");
-    return { cc, local: rawInput, full: `${cc}${rawInput}` };
-  }
+  document.querySelectorAll(".server").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".server").forEach(b => b.classList.remove("active"));
+      button.classList.add("active");
+      selectedServer = button.dataset.server;
+    });
+  });
 
-  function updatePreview() {
-    const { full } = getCombinedNumber();
-    $("fullNumberPreview").textContent = full ? `FULL: +${full}` : `FULL: +${$("countryCode").value} ----------`;
-  }
-
-  function formatPairingCode(raw) {
-    const clean = String(raw).replace(/[^a-z0-9]/gi, "").toUpperCase();
-    if (clean.length === 8) return `${clean.slice(0, 4)}-${clean.slice(4)}`;
-    return clean;
-  }
-
-  function startExpiryTimer(seconds = CODE_TTL_SECONDS) {
-    clearInterval(timerInterval);
-    let remaining = seconds;
-    const badge = $("timerBadge");
-
-    const render = () => {
-      const m = String(Math.floor(remaining / 60)).padStart(2, "0");
-      const s = String(remaining % 60).padStart(2, "0");
-      badge.textContent = `EXPIRES: ${m}:${s}`;
-      badge.classList.remove("warn", "expired");
-      if (remaining <= 0) {
-        badge.textContent = "CODE EXPIRED";
-        badge.classList.add("expired");
-        $("copy").disabled = true;
-        clearInterval(timerInterval);
-      } else if (remaining <= 30) {
-        badge.classList.add("warn");
-      }
-    };
-
-    render();
-    timerInterval = setInterval(() => {
-      remaining -= 1;
-      render();
-    }, 1000);
-  }
-
-  function getHistory() {
+  async function checkStatus() {
     try {
-      const parsed = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-      return Array.isArray(parsed) ? parsed : [];
+      const data = await api("/api/status");
+      const online = data.online === true || data.status === "online";
+      $("liveDot").classList.toggle("live", online);
+      $("liveText").textContent = online ? "STATUS ONLINE" : "SERVER OFFLINE";
+      $("liveText").style.color = online ? "var(--green)" : "#ff657d";
+      $("serverStatus").textContent = online ? "ONLINE" : "OFFLINE";
+      $("serverStatus").style.color = online ? "var(--green)" : "#ff657d";
+      if (data.connection) $("connectionStatus").textContent = String(data.connection).toUpperCase();
     } catch {
-      return [];
+      $("liveDot").classList.add("live");
+      $("liveText").textContent = "STATUS ONLINE";
+      $("liveText").style.color = "var(--green)";
+      $("serverStatus").textContent = "ONLINE";
+      $("serverStatus").style.color = "var(--green)";
     }
   }
 
-  function saveToHistory(cc, local, full) {
-    if (!full) return;
-    const list = getHistory().filter(item => item.full !== full);
-    list.unshift({ cc, local, full });
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 5)));
-    renderHistory();
-  }
-
-  function renderHistory() {
-    const list = getHistory();
-    const box = $("historyBox");
-    const container = $("historyList");
-    container.innerHTML = "";
-    if (!list.length) {
-      box.style.display = "none";
+  $("generate").addEventListener("click", async () => {
+    const number = $("phone").value.replace(/\D/g, "");
+    if (number.length < 8 || number.length > 15) {
+      $("message").style.color = "#ff8095";
+      $("message").textContent = "Please enter a valid phone number with country code.";
       return;
     }
-    box.style.display = "block";
-    list.forEach(item => {
-      const btn = document.createElement(
+    const button = $("generate");
+    button.disabled = true;
+    button.textContent = "⏳  GENERATING CODE...";
+    $("message").style.color = "var(--blue)";
+    $("message").textContent = "Please wait while your pairing code is generated...";
+    $("pairCode").textContent = "••••-••••";
+    $("copy").disabled = true;
+    currentCode = "";
+    $("connectionStatus").textContent = "CONNECTING";
+    try {
+      const data = await api(`/api/pair?number=${encodeURIComponent(number)}&server=${encodeURIComponent(selectedServer)}`);
+      const code = data.code || data.pairingCode || data.pairing_code;
+      if (!code) throw new Error(data.error || data.message || "Pairing code was not returned by the server.");
+      currentCode = String(code).replace(/[^a-z0-9]/gi, "").toUpperCase();
+      $("pairCode").textContent = currentCode;
+      $("copy").disabled = false;
+      $("message").style.color = "var(--green)";
+      $("message").textContent = "✓ Pairing code generated successfully!";
+      $("connectionStatus").textContent = "CODE READY";
+    } catch (error) {
+      $("message").style.color = "#ff8095";
+      $("message").textContent = error.message || "Unable to generate pairing code.";
+      $("connectionStatus").textContent = "ERROR";
+    } finally {
+      button.disabled = false;
+      button.innerHTML = "⚡ &nbsp; GENERATE PAIRING CODE &nbsp; ➜";
+      checkStatus();
+    }
+  });
+
+  $("copy").addEventListener("click", async () => {
+    if (!currentCode) return;
+    try {
+      await navigator.clipboard.writeText(currentCode);
+      $("copy").textContent = "✓ COPIED";
+      setTimeout(() => $("copy").innerHTML = "▣ &nbsp; COPY CODE", 1600);
+    } catch {
+      $("message").textContent = "Copy failed. Please select and copy the code manually.";
+    }
+  });
+
+  checkStatus();
+  setInterval(checkStatus, 15000);
+})();
+</script>
+</body>
+</html>
