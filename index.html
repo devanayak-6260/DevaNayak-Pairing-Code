@@ -16,8 +16,14 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;ba
 .pill{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border:1px solid #49316c;border-radius:30px;background:#0b0718d9;font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:1px;box-shadow:0 0 18px #8c00ff22}
 .dot{width:9px;height:9px;border-radius:50%;background:#888;box-shadow:0 0 10px currentColor}.dot.live{background:var(--green);color:var(--green)}
 .hero{text-align:center;padding:12px 12px 24px;position:relative}
-.emblem{width:104px;height:104px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:#10071d;border:3px solid var(--gold);box-shadow:0 0 0 7px #ffcb4212,0 0 34px #ffb30099,0 0 24px #b400ff77;position:relative;overflow:hidden;padding:0}.emblem img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:50%;border:0}
-.emblem:before,.emblem:after{content:"";position:absolute;width:45px;height:2px;top:50%;background:linear-gradient(90deg,transparent,var(--gold),transparent)}.emblem:before{right:100%;transform:rotate(18deg)}.emblem:after{left:100%;transform:rotate(-18deg)}
+.logo-stage{position:relative;display:inline-flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.angel-wing{width:76px;height:66px;flex:0 0 auto;filter:drop-shadow(0 0 10px #ffe699aa) drop-shadow(0 0 18px #b400ff77);animation:wingFloat 2.8s ease-in-out infinite}
+.angel-wing.left{margin-right:-10px;transform-origin:right center}
+.angel-wing.right{margin-left:-10px;transform-origin:left center;animation-delay:.35s}
+@keyframes wingFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.03)}}
+.emblem{width:104px;height:104px;margin:0;border-radius:50%;display:grid;place-items:center;background:#10071d;border:3px solid var(--gold);box-shadow:0 -8px 18px #ffe48f55,0 0 0 7px #ffcb4212,0 0 34px #ffb30099,0 0 24px #b400ff77;position:relative;overflow:visible;padding:0;z-index:2}
+.emblem:before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:54px;height:10px;border-radius:50%;border:2px solid #ffe89e;box-shadow:0 0 12px #ffcf4d,0 0 22px #ffcf4d88;pointer-events:none}
+.emblem img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:50%;border:0}
 h1{margin:0;font:900 clamp(27px,6vw,58px)/1.05 Orbitron,sans-serif;letter-spacing:1px;text-transform:uppercase;text-shadow:0 0 12px #b15bff,0 4px 0 #25103d}
 h1 span{display:block;color:var(--gold);font-size:.72em;margin-top:7px;text-shadow:0 0 16px #ff9d20}
 .powered{display:inline-block;margin-top:15px;padding:8px 26px;border-top:2px solid var(--pink);border-bottom:2px solid var(--pink);font:700 clamp(12px,2.6vw,17px) Orbitron,sans-serif;letter-spacing:2px;color:#fff;text-shadow:0 0 12px var(--pink);background:linear-gradient(90deg,transparent,#5e087a88,transparent)}
@@ -49,7 +55,7 @@ h1 span{display:block;color:var(--gold);font-size:.72em;margin-top:7px;text-shad
 .status{padding:13px 10px;text-align:center;border-right:1px solid #263d68}.status:last-child{border:0}.status small{display:block;color:#c9c0d7;font:11px Orbitron,sans-serif;letter-spacing:.5px}.status strong{display:block;margin-top:5px;color:var(--green);font:700 14px Orbitron,sans-serif}
 footer{text-align:center;color:#c7b6df;font:700 12px Orbitron,sans-serif;letter-spacing:2px;margin:20px 0 0}
 footer span{color:var(--gold)}
-@media(max-width:620px){.shell{width:calc(100% - 18px);margin:12px auto 24px}.topline{margin-bottom:10px}.pill{font-size:9px;padding:8px 10px}.emblem{width:82px;height:82px;font-size:34px}.panel{padding:16px 12px;border-radius:17px}.servers{gap:7px}.server{padding:12px 5px;min-height:94px}.server strong{font-size:11px}.server small{font-size:11px}.server .ico{font-size:21px}.input-wrap{padding:9px 11px}.input-wrap input{font-size:17px}.hint{margin-left:0}.code{letter-spacing:3px;padding:12px 14px}.copy{width:100%}.statusbar{grid-template-columns:repeat(2,1fr)}.status:nth-child(2){border-right:0}.status:nth-child(-n+2){border-bottom:1px solid #263d68}.steps{justify-content:flex-start}.step{font-size:13px}}
+@media(max-width:620px){.shell{width:calc(100% - 18px);margin:12px auto 24px}.topline{margin-bottom:10px}.pill{font-size:9px;padding:8px 10px}.angel-wing{width:46px;height:40px}.angel-wing.left{margin-right:-6px}.angel-wing.right{margin-left:-6px}.emblem{width:82px;height:82px;font-size:34px}.emblem:before{top:-9px;width:40px;height:7px}.panel{padding:16px 12px;border-radius:17px}.servers{gap:7px}.server{padding:12px 5px;min-height:94px}.server strong{font-size:11px}.server small{font-size:11px}.server .ico{font-size:21px}.input-wrap{padding:9px 11px}.input-wrap input{font-size:17px}.hint{margin-left:0}.code{letter-spacing:3px;padding:12px 14px}.copy{width:100%}.statusbar{grid-template-columns:repeat(2,1fr)}.status:nth-child(2){border-right:0}.status:nth-child(-n+2){border-bottom:1px solid #263d68}.steps{justify-content:flex-start}.step{font-size:13px}}
 </style>
 </head>
 <body>
@@ -60,7 +66,31 @@ footer span{color:var(--gold)}
   </div>
 
   <header class="hero">
-    <div class="emblem"><img src="https://i.ibb.co/XxtXNjn4/file-00000000ba8881f4b763a53a690a0f0a.png" alt="Deva Nayak logo photo" referrerpolicy="no-referrer"></div>
+    <div class="logo-stage">
+      <svg class="angel-wing left" viewBox="0 0 90 76" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="wingGradL" x1="88" y1="8" x2="6" y2="66" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fff4c2"/>
+            <stop offset="55%" stop-color="#ffca42"/>
+            <stop offset="100%" stop-color="#c46bff"/>
+          </linearGradient>
+        </defs>
+        <path d="M84 22C62 10 34 11 10 24C22 25 31 29 38 35C24 34 13 38 4 45C17 45 28 48 37 54C26 55 17 59 11 65C26 63 42 58 56 49C67 42 77 33 84 22Z" fill="url(#wingGradL)" stroke="#fff7d6" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M78 25C62 24 47 29 35 37M74 33C59 35 46 41 35 49M68 41C55 45 45 51 37 58" stroke="#fff9e2" stroke-opacity=".75" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <div class="emblem"><img src="https://i.ibb.co/XxtXNjn4/file-00000000ba8881f4b763a53a690a0f0a.png" alt="Deva Nayak logo photo" referrerpolicy="no-referrer"></div>
+      <svg class="angel-wing right" viewBox="0 0 90 76" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="wingGradR" x1="6" y1="8" x2="84" y2="66" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fff4c2"/>
+            <stop offset="55%" stop-color="#ffca42"/>
+            <stop offset="100%" stop-color="#c46bff"/>
+          </linearGradient>
+        </defs>
+        <path d="M6 22C28 10 56 11 80 24C68 25 59 29 52 35C66 34 77 38 86 45C73 45 62 48 53 54C64 55 73 59 79 65C64 63 48 58 34 49C23 42 13 33 6 22Z" fill="url(#wingGradR)" stroke="#fff7d6" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M12 25C28 24 43 29 55 37M16 33C31 35 44 41 55 49M22 41C35 45 45 51 53 58" stroke="#fff9e2" stroke-opacity=".75" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+    </div>
     <h1>DEVA NAYAK<span>PAIRING CODE</span></h1>
     <div class="powered">POWERED BY DEVA NAYAK</div>
   </header>
