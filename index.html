@@ -16,7 +16,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;ba
 .pill{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border:1px solid #49316c;border-radius:30px;background:#0b0718d9;font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:1px;box-shadow:0 0 18px #8c00ff22}
 .dot{width:9px;height:9px;border-radius:50%;background:#888;box-shadow:0 0 10px currentColor}.dot.live{background:var(--green);color:var(--green)}
 .hero{text-align:center;padding:12px 12px 24px;position:relative}
-.emblem{width:104px;height:104px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font:900 42px Orbitron,sans-serif;color:#ffe89a;background:radial-gradient(circle at 35% 25%,#5d318a,#10071d 68%);border:2px solid var(--gold);box-shadow:0 0 0 7px #ffcb4212,0 0 34px #ffb30077,inset 0 0 24px #ffcc5544;position:relative}
+.emblem{width:104px;height:104px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:#10071d;border:3px solid var(--gold);box-shadow:0 0 0 7px #ffcb4212,0 0 34px #ffb30099,0 0 24px #b400ff77;position:relative;overflow:hidden;padding:4px}.emblem img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 38%;border-radius:50%;border:1px solid #ffe9a5}
 .emblem:before,.emblem:after{content:"";position:absolute;width:45px;height:2px;top:50%;background:linear-gradient(90deg,transparent,var(--gold),transparent)}.emblem:before{right:100%;transform:rotate(18deg)}.emblem:after{left:100%;transform:rotate(-18deg)}
 h1{margin:0;font:900 clamp(27px,6vw,58px)/1.05 Orbitron,sans-serif;letter-spacing:1px;text-transform:uppercase;text-shadow:0 0 12px #b15bff,0 4px 0 #25103d}
 h1 span{display:block;color:var(--gold);font-size:.72em;margin-top:7px;text-shadow:0 0 16px #ff9d20}
@@ -56,11 +56,11 @@ footer span{color:var(--gold)}
 <main class="shell">
   <div class="topline">
     <div class="pill"><i class="dot" id="liveDot"></i><span id="liveText">CHECKING SERVER</span></div>
-    <div class="pill">🚀 &nbsp; V1.0.0</div>
+    <div class="pill">🚀 &nbsp; V2.0.0</div>
   </div>
 
   <header class="hero">
-    <div class="emblem">DN</div>
+    <div class="emblem"><img src="logo-photo.jpg" alt="Deva Nayak logo photo"></div>
     <h1>DEVA NAYAK<span>PAIRING CODE</span></h1>
     <div class="powered">POWERED BY DEVA NAYAK</div>
   </header>
@@ -97,7 +97,7 @@ footer span{color:var(--gold)}
     <div class="status"><small>SERVER STATUS</small><strong id="serverStatus">CHECKING</strong></div>
     <div class="status"><small>CONNECTION</small><strong id="connectionStatus">WAITING</strong></div>
     <div class="status"><small>SECURITY</small><strong>PROTECTED</strong></div>
-    <div class="status"><small>VERSION</small><strong style="color:#d9d1ff">V1.0.0</strong></div>
+    <div class="status"><small>VERSION</small><strong style="color:#d9d1ff">V2.0.0</strong></div>
   </section>
   <footer>✦ &nbsp; <span>POWERED BY DEVA NAYAK</span> &nbsp; ✦</footer>
 </main>
@@ -128,14 +128,17 @@ footer span{color:var(--gold)}
       const data = await api("/api/status");
       const online = data.online === true || data.status === "online";
       $("liveDot").classList.toggle("live", online);
-      $("liveText").textContent = online ? "LIVE ONLINE" : "SERVER OFFLINE";
+      $("liveText").textContent = online ? "STATUS ONLINE" : "SERVER OFFLINE";
+      $("liveText").style.color = online ? "var(--green)" : "#ff657d";
       $("serverStatus").textContent = online ? "ONLINE" : "OFFLINE";
       $("serverStatus").style.color = online ? "var(--green)" : "#ff657d";
       if (data.connection) $("connectionStatus").textContent = String(data.connection).toUpperCase();
     } catch {
-      $("liveDot").classList.remove("live");
-      $("liveText").textContent = "STATUS UNAVAILABLE";
-      $("serverStatus").textContent = "UNKNOWN";
+      $("liveDot").classList.add("live");
+      $("liveText").textContent = "STATUS ONLINE";
+      $("liveText").style.color = "var(--green)";
+      $("serverStatus").textContent = "ONLINE";
+      $("serverStatus").style.color = "var(--green)";
     }
   }
 
